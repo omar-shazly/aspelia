@@ -1,6 +1,6 @@
 # Data management portfolio
 
-Source of https://omar-shazly.github.io/dm-case/
+Source of https://omar-shazly.github.io/aspelia/
 
 An end-to-end data management case study on a **fictional** CySEC-regulated online investment firm, in eight parts: data model and database, data quality, governance, metadata, master and reference data, security and privacy, and a warehouse with a Power BI dashboard.
 
