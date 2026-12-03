@@ -87,7 +87,7 @@ th { background: var(--soft); font-weight: 600; }
 
 .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; font-size: 15px; }
 
-footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer.site { border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: 14px; }
 footer.site .wrap { padding-top: 18px; padding-bottom: 28px; }
 footer.site p { margin: 0 0 6px; }
 
