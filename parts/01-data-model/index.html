@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 2: Data model – Aspelia Markets | Omar Shazly</title>
+<title>Part 1: Data model – Aspelia Markets | Omar Shazly</title>
 <meta name="description" content="Conceptual and logical data model for a fictional CySEC-regulated trading platform: clients, KYC, risk, accounts, payments, instruments, orders and trades.">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
@@ -11,22 +11,22 @@
 <header class="site"><div class="wrap">
   <a class="byline" href="/">Portfolio: Omar Shazly</a>
   <a class="brand" href="../../">Data Management: Aspelia Markets Ltd</a>
-  <nav><a href="../../">Overview</a><a href="../01-case-brief/">Case brief</a><a href="./">Data model</a></nav>
+  <nav><a href="../../">Overview</a><a href="../case-brief/">Case brief</a><a href="./">Data model</a></nav>
 </div></header>
 
 <main><div class="wrap">
   <div class="fictional"><strong>Fictional case.</strong> The company, its people, systems and data are invented for this portfolio. Any resemblance to a real firm is coincidental. All data is synthetic.</div>
-  <h1>Part 2: Data model and database</h1>
+  <h1>Part 1: Data model and database</h1>
   <p class="lede">One agreed model of Aspelia's clients, KYC evidence, accounts, payments, instruments, orders and trades, built from the business rules down to a working database.</p>
 
   <div class="callout"><strong>Status:</strong> conceptual and logical models complete. The physical model (PostgreSQL) and the database build with synthetic data are in progress and will be added to this page.</div>
 
   <h2>1. Why a model first</h2>
-  <p>Each of Aspelia's systems creates its own client identifier and stores client data its own way (<a href="../01-case-brief/">Part 1</a>). Before any data can be profiled, matched or reported on, the firm needs one agreed description of what its data is and how it fits together. This part targets two of the six problems:</p>
+  <p>Each of Aspelia's systems creates its own client identifier and stores client data its own way (<a href="../case-brief/">case brief</a>). Before any data can be profiled, matched or reported on, the firm needs one agreed description of what its data is and how it fits together. This part targets two of the six problems:</p>
   <div class="table-scroll"><table>
     <tr><th>Problem</th><th>How the model addresses it</th></tr>
     <tr><td>P1 Incomplete and inconsistent client data</td><td>KYC evidence is stored per document, with type, issue, expiry and verification dates, so missing or expired items can be measured. Countries and currencies come from governed code lists (ISO 3166, ISO 4217) instead of free text.</td></tr>
-    <tr><td>P2 Duplicate clients</td><td>One Client entity with a system-generated key, separate from the accounts the client holds. Email and ID document number are kept as alternate keys, the attributes later used to detect duplicates (Part 6).</td></tr>
+    <tr><td>P2 Duplicate clients</td><td>One Client entity with a system-generated key, separate from the accounts the client holds. Email and ID document number are kept as alternate keys, the attributes later used to detect duplicates (Part 5).</td></tr>
   </table></div>
   <p>The model is built at the three levels of detail described in DAMA-DMBOK2: <strong>conceptual</strong> (the business entities and how they relate), <strong>logical</strong> (every attribute, key and allowed value, still independent of technology) and <strong>physical</strong> (the design for a specific database product).</p>
 
@@ -86,15 +86,15 @@
     <tr><td>D8</td><td>Payments linked to the Trading Account.</td><td>Payments linked to the Client.</td><td>Money moves in and out of a specific account; the client is reached through Account Holding.</td></tr>
     <tr><td>D9</td><td>Surrogate key for Client; email and ID document number as alternate keys.</td><td>Email or ID number as primary key.</td><td>Emails change, ID formats vary by country, and duplicates (P2) mean one person can appear with different emails. ISO codes are kept as keys for Country and Currency because they are stable, unique and maintained externally.</td></tr>
     <tr><td>D10</td><td>No Instrument Name or Client Country on Trade; no stored Balance or Position.</td><td>Copies for convenience.</td><td>3NF: each fact lives once, with the entity it describes. Balance and Position can be derived from payments and trades.</td></tr>
-    <tr><td>D11</td><td>Support tickets, campaigns and market prices excluded.</td><td>Include them.</td><td>Out of scope (Part 1, section 7).</td></tr>
+    <tr><td>D11</td><td>Support tickets, campaigns and market prices excluded.</td><td>Include them.</td><td>Out of scope (case brief, section 7).</td></tr>
   </table></div>
 
   <h2>5. Next</h2>
-  <p>Physical model and database: the logical model implemented in PostgreSQL (tables, data types, constraints), followed by a synthetic data set with realistic quality defects for the data quality assessment in Part 3.</p>
+  <p>Physical model and database: the logical model implemented in PostgreSQL (tables, data types, constraints), followed by a synthetic data set with realistic quality defects for the data quality assessment in Part 2.</p>
 
   <div class="pager">
-    <a href="../01-case-brief/">← Part 1: Case brief</a>
-    <span>Next: Part 3, Data quality (coming soon)</span>
+    <a href="../case-brief/">← Case brief</a>
+    <span>Next: Part 2, Data quality (coming soon)</span>
   </div>
 </div></main>
 
